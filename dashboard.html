@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    {% include 'base.html' %}
+    <div class="container">
+        <h1>Welcome to Your Dashboard, {{ user.username }}!</h1>
+        <div class="courses">
+            <h2>Your Courses</h2>
+            <ul>
+                {% for course in courses %}
+                    <li>
+                        <a href="{{ url_for('courses.view_course', course_id=course.id) }}">{{ course.title }}</a>
+                    </li>
+                {% endfor %}
+            </ul>
+        </div>
+        <div class="assignments">
+            <h2>Your Assignments</h2>
+            <ul>
+                {% for assignment in assignments %}
+                    <li>
+                        <a href="{{ url_for('assignments.view_assignment', assignment_id=assignment.id) }}">{{ assignment.title }}</a>
+                    </li>
+                {% endfor %}
+            </ul>
+        </div>
+        <div class="evaluations">
+            <h2>Your Evaluations</h2>
+            <ul>
+                {% for evaluation in evaluations %}
+                    <li>
+                        <a href="{{ url_for('evaluations.view_evaluation', evaluation_id=evaluation.id) }}">{{ evaluation.title }}</a>
+                    </li>
+                {% endfor %}
+            </ul>
+        </div>
+    </div>
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

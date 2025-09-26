@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ course.title }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body> 
+    {% include 'base.html' %}
+    <div class="container">
+        <h1>{{ course.title }}</h1>
+        <p>{{ course.description }}</p>
+
+        <h2>Course Materials</h2>
+        <ul>
+            {% for material in course.materials %}
+                <li><a href="{{ material.link }}">{{ material.title }}</a></li>
+            {% endfor %}
+        </ul>
+
+        <h2>Asignadas</h2>
+        <ul>
+            {% for assignment in course.assignments %}
+                <li>{{ assignment.title }} - <a href="{{ url_for('assignments.view', assignment_id=assignment.id) }}">Ver</a></li>
+            {% endfor %}
+        </ul>
+
+        <h2>Evaluaciones</h2>
+        <ul>
+            {% for evaluation in course.evaluations %}
+                <li>{{ evaluation.title }} - <a href="{{ url_for('evaluations.view', evaluation_id=evaluation.id) }}">Ver</a></li>
+            {% endfor %}
+        </ul>
+    </div>
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
